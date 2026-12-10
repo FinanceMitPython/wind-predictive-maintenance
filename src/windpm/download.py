@@ -22,9 +22,7 @@ from pathlib import Path
 import requests
 
 RECORD_ID = "14006163"
-ARCHIVE_URL = (
-    f"https://zenodo.org/records/{RECORD_ID}/files/CARE_To_Compare.zip?download=1"
-)
+ARCHIVE_URL = f"https://zenodo.org/records/{RECORD_ID}/files/CARE_To_Compare.zip?download=1"
 FARMS = ("A", "B", "C")
 DEFAULT_FARMS = ("A", "B")
 LOCAL_HEADER = struct.Struct("<4sHHHHHIIIHH")
