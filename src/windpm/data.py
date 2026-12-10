@@ -121,8 +121,8 @@ class EventData:
     test_status: np.ndarray
     test_normal: np.ndarray
     in_event: np.ndarray
-    event_start: pd.Timestamp
-    event_end: pd.Timestamp
+    event_start: pd.Timestamp  # first timestamp of the event window in this file
+    event_end: pd.Timestamp  # last timestamp of the event window (time of the fault)
 
 
 def prepare_event(farm: str, event_id: int, data_dir: Path = DATA_DIR) -> EventData:
@@ -140,6 +140,8 @@ def prepare_event(farm: str, event_id: int, data_dir: Path = DATA_DIR) -> EventD
     feats = feats.fillna(medians)
 
     test = df.loc[~is_train]
+    # The anonymised timestamps in event_info.csv do not always match those in the
+    # dataset file, so the event window is located by row id.
     in_event = test["id"].between(info["event_start_id"], info["event_end_id"]).to_numpy()
 
     return EventData(
@@ -154,6 +156,6 @@ def prepare_event(farm: str, event_id: int, data_dir: Path = DATA_DIR) -> EventD
         test_status=test["status_type_id"].to_numpy(),
         test_normal=is_normal[~is_train],
         in_event=in_event,
-        event_start=info["event_start"],
-        event_end=info["event_end"],
+        event_start=test["time_stamp"][in_event].min(),
+        event_end=test["time_stamp"][in_event].max(),
     )

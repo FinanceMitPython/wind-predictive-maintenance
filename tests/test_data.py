@@ -30,3 +30,10 @@ def test_prepare_event_splits_train_and_prediction(data_dir):
 def test_feature_description_fixes_degree_sign(data_dir):
     desc = load_feature_description("Z", data_dir)
     assert desc.loc["sensor_2", "unit"] == "°"
+
+
+def test_event_window_times_come_from_the_dataset(data_dir):
+    event = prepare_event("Z", 7, data_dir)
+    window = event.test_time[event.in_event]
+    assert event.event_start == window.min()
+    assert event.event_end == window.max()

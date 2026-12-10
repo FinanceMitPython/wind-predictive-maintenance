@@ -47,9 +47,10 @@ def _write_farm(root: Path, n_train: int = 600, n_test: int = 200) -> Path:
         {
             "event_id": [7],
             "event_label": ["anomaly"],
-            "event_start": [df.time_stamp[start]],
+            # shifted like the anonymised timestamps in the real event_info files
+            "event_start": ["2019-03-01 00:00:00"],
             "event_start_id": [start],
-            "event_end": [df.time_stamp[end]],
+            "event_end": ["2019-03-02 00:00:00"],
             "event_end_id": [end],
             "event_description": ["Synthetic fault"],
         }
