@@ -34,6 +34,9 @@ from sklearn.preprocessing import StandardScaler
 SMOOTHING_WINDOW = 6
 THRESHOLD_QUANTILE = 0.99
 THRESHOLD_SPLIT = 0.2
+# Quantiles evaluated in the sensitivity analysis. Results are reported for
+# THRESHOLD_QUANTILE only, which was fixed before the first evaluation run.
+SENSITIVITY_QUANTILES = (0.95, 0.975, 0.99, 0.995, 0.999)
 
 
 def smooth(scores: np.ndarray, window: int = SMOOTHING_WINDOW) -> np.ndarray:
@@ -66,8 +69,13 @@ class Detector:
         self.scaler_ = StandardScaler().fit(np.clip(x_fit, self.lower_, self.upper_))
         self.scaler_.scale_[self.scaler_.scale_ < 1e-8] = 1.0
         self._fit(self.scaler_.transform(np.clip(x_fit, self.lower_, self.upper_)))
-        self.threshold_ = float(np.quantile(self.score(x_thr), THRESHOLD_QUANTILE))
+        self.threshold_scores_ = self.score(x_thr)
+        self.threshold_ = self.threshold_at(THRESHOLD_QUANTILE)
         return self
+
+    def threshold_at(self, quantile: float) -> float:
+        """Threshold for another quantile of the held-out normal scores."""
+        return float(np.quantile(self.threshold_scores_, quantile))
 
     def raw_score(self, x: np.ndarray) -> np.ndarray:
         return self._raw_score(self.scaler_.transform(x))

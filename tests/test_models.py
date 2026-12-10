@@ -49,3 +49,10 @@ def test_zscore_baseline_misses_relation_break():
 def test_fit_requires_enough_rows():
     with pytest.raises(ValueError):
         make_detector("zscore").fit(np.zeros((10, 3)))
+
+
+def test_threshold_rises_with_quantile():
+    rng = np.random.default_rng(3)
+    det = make_detector("pca").fit(_correlated(2000, rng))
+    assert det.threshold_ == det.threshold_at(0.99)
+    assert det.threshold_at(0.95) < det.threshold_ < det.threshold_at(0.999)
