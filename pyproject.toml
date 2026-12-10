@@ -32,6 +32,7 @@ notebook = [
 [project.scripts]
 windpm-download = "windpm.download:main"
 windpm-evaluate = "windpm.evaluate:main"
+windpm-plots = "windpm.plots:main"
 windpm-export = "windpm.export:main"
 
 [tool.setuptools.packages.find]
