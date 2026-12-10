@@ -1,0 +1,21 @@
+# Dataset (CC BY-SA 4.0, downloaded with `windpm-download`, never committed)
+data/
+
+# Intermediate model outputs
+reports/scores/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
