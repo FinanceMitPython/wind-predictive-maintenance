@@ -74,8 +74,8 @@ def care_by_model(summary: pd.DataFrame, path: Path) -> None:
             ax.errorbar(
                 pos, rows["care"], yerr=rows["care_std"], fmt="none", ecolor=TEXT, lw=1, capsize=3
             )
-        for p, v in zip(pos, rows["care"], strict=True):
-            ax.text(p, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=8, color=TEXT)
+        for p, v, sd in zip(pos, rows["care"], rows["care_std"], strict=True):
+            ax.text(p, v + sd + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=8, color=TEXT)
     ax.set_xticks(x, [f"Wind farm {f}" for f in farms])
     ax.set_ylim(0, 1)
     ax.set_ylabel("CARE score")
@@ -120,7 +120,7 @@ def event_overview(events: pd.DataFrame, model: str, path: Path, seed: int = 0) 
         ax.grid(axis="x", visible=False)
         ax.set_title(f"Wind farm {farm}", fontweight="normal", fontsize=10)
     axes[0].set_ylabel("max. criticality before event end")
-    axes[-1].text(1.5, CRITICALITY_THRESHOLD * 1.1, "threshold 72", ha="right", fontsize=8)
+    axes[0].text(-0.45, CRITICALITY_THRESHOLD * 1.1, "threshold 72", ha="left", fontsize=8)
     fig.suptitle(
         f"Event-wise decision, {DETECTORS[model].label}",
         x=0.02,
